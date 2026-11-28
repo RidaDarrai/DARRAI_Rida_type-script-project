@@ -1,47 +1,44 @@
-# Boutique TypeScript — catalogue & panier
+# Atelier — TypeScript storefront
 
-A small **TypeScript learning project**: a storefront with a header (including the *panier*),
-an intentionally empty left column, a catalog + product detail on the right, and a footer.
+A small TypeScript learning project: product catalog, product detail, and a working shopping cart (*panier*). The left column is intentionally empty; the catalog and product panel sit on the right.
 
-## Run it
+## Screenshots
+
+**Desktop — full page**
+
+![Desktop storefront](docs/screenshots/desktop.png)
+
+**Panier — open drawer**
+
+![Cart drawer with two items](docs/screenshots/cart.png)
+
+**Mobile — 390 px**
+
+![Mobile storefront](docs/screenshots/mobile.png)
+
+## Quick start
 
 ```bash
 npm install
-npm run dev      # open the URL printed by Vite
+npm run dev      # open the URL Vite prints
 npm run build    # strict type check + production build
-npm run preview  # serve the production build
 ```
 
-## Layout
+## What it does
 
-```
-header  → brand, navigation, panier button + cart drawer
-main    → [ empty reserved column ] [ catalogue + fiche produit ]
-footer  → demo notice
-```
+- Header with navigation and a **Panier** button; footer at the bottom.
+- 6 products with category filters and a clickable product detail panel.
+- Add, change quantity, remove, subtotal, and `localStorage` persistence.
+- Checkout is simulated only — nothing is sent anywhere.
 
-The left `<aside>` is deliberately blank. It exists to show a two-column grid and can later hold
-filters, a menu, or marketing content.
+## TypeScript concepts
 
-## What the TypeScript demonstrates
-
-| Concept | Where |
+| Concept | File |
 | --- | --- |
-| `interface`, `type` unions, `readonly` | `src/types.ts` |
-| `as const satisfies` on data | `src/data/products.ts` |
-| Generic class `Cart<T extends Priced>` | `src/lib/cart.ts` |
-| `Map`, getters, observer callbacks | `src/lib/cart.ts` |
-| `unknown` + type guard for `localStorage` | `src/lib/storage.ts` |
-| Generic DOM helpers (`querySelector<T>`, `createElement<K>`) | `src/ui/dom.ts` |
-| Event delegation with `instanceof HTMLElement` | `src/main.ts` |
-| `Intl.NumberFormat` for currency | `src/lib/format.ts` |
+| Interfaces, unions, `readonly` | `src/types.ts` |
+| `as const satisfies` | `src/data/products.ts` |
+| Generic `Cart<T>`, `Map`, observers | `src/lib/cart.ts` |
+| `unknown` + type guard for storage | `src/lib/storage.ts` |
+| Generic DOM helpers, event delegation | `src/ui/dom.ts`, `src/main.ts` |
 
-`tsconfig.json` runs with `strict`, `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`.
-
-## Behavior
-
-- Filter products by category.
-- Click **Voir la fiche** to update the product detail panel.
-- Add items, change quantities, or remove items in the cart drawer.
-- The cart is saved to `localStorage` and restored on reload.
-- **Simuler la commande** is a local demo only — nothing is sent anywhere.
+`tsconfig.json` uses `strict`, `noUncheckedIndexedAccess`, and `exactOptionalPropertyTypes`.
