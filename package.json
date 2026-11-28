@@ -1,0 +1,17 @@
+{
+  "name": "boutique-typescript",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "TypeScript education project: product catalog and shopping cart.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "vite": "^7.1.0"
+  }
+}

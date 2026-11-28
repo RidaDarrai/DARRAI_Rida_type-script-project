@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Boutique de démonstration en TypeScript : catalogue, fiche produit et panier."
+    />
+    <meta name="theme-color" content="#f7f5f1" />
+    <title>Atelier — Catalogue &amp; panier</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#catalogue">Aller au catalogue</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#catalogue" aria-label="Atelier, retour au catalogue">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span>Atelier</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navigation principale">
+          <a href="#catalogue">Catalogue</a>
+          <a href="#produit">Fiche produit</a>
+        </nav>
+
+        <button
+          id="cart-toggle"
+          class="cart-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="cart-panel"
+        >
+          <span class="cart-icon" aria-hidden="true">🛍</span>
+          <span>Panier</span>
+          <span id="cart-count" class="cart-count" aria-hidden="true">0</span>
+          <span id="cart-total" class="cart-total">0,00 €</span>
+        </button>
+      </div>
+
+      <div id="cart-backdrop" class="cart-backdrop" hidden></div>
+
+      <section
+        id="cart-panel"
+        class="cart-panel"
+        role="dialog"
+        aria-label="Votre panier"
+        aria-modal="false"
+        hidden
+      >
+        <div class="cart-panel-head">
+          <h2>Votre panier</h2>
+          <button id="cart-close" class="icon-button" type="button" aria-label="Fermer le panier">
+            ✕
+          </button>
+        </div>
+
+        <div id="cart-items" class="cart-items"></div>
+        <p id="cart-empty" class="cart-empty">Votre panier est vide pour le moment.</p>
+
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Sous-total</span>
+            <strong id="cart-subtotal">0,00 €</strong>
+          </div>
+          <p class="summary-hint">Livraison offerte dès 80 €.</p>
+          <button id="checkout" class="button button-primary button-full" type="button" disabled>
+            Simuler la commande
+          </button>
+        </div>
+      </section>
+    </header>
+
+    <main class="wrap layout">
+      <!-- Left column is intentionally empty: it is a reserved section of the layout. -->
+      <aside class="sidebar" aria-hidden="true"></aside>
+
+      <div class="content">
+        <section id="catalogue" class="section catalog" data-enter aria-labelledby="catalogue-title">
+          <p class="eyebrow">Boutique de démonstration</p>
+          <h1 id="catalogue-title">Objets du quotidien, choisis avec soin</h1>
+          <p class="lead">
+            Parcourez le catalogue, ouvrez une fiche produit et ajoutez vos favoris au panier.
+          </p>
+
+          <div id="filters" class="filters" role="group" aria-label="Filtrer les produits par catégorie"></div>
+          <div id="product-grid" class="product-grid"></div>
+          <p id="empty-state" class="empty-state" hidden>Aucun produit dans cette catégorie.</p>
+        </section>
+
+        <section id="produit" class="section detail-section" aria-labelledby="detail-title">
+          <h2 id="detail-title">Fiche produit</h2>
+          <div id="product-detail" class="detail-card"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p class="footer-brand">Atelier</p>
+        <p>
+          Projet pédagogique TypeScript — catalogue et panier simulés, aucune commande n'est
+          transmise.
+        </p>
+        <a href="#catalogue">Retour au catalogue</a>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+    <div id="announcer" class="sr-only" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
